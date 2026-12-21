@@ -1,7 +1,7 @@
 "use strict";
 /* Lesefuchs – Lese-Lern-App (PWA). Alles läuft offline im Browser. */
 
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.0.1";
 const ROUND_LEN = 8;          // Aufgaben pro Runde
 const PASS = 6;               // so viele ohne Hilfe richtig = 1 Stern
 const HIST = 5;               // die letzten 5 Versuche pro Wort zählen
@@ -171,11 +171,13 @@ function sentenceView(sen, onHelp) {
 
 // ---------- Pause ----------
 function inPause() { return Date.now() < S.session.pauseUntil; }
+// wird nach jeder gelösten Aufgabe aufgerufen, damit Abbrechen per 🏠 nicht an der Pause vorbeiführt
 function addPlayTime(ms) {
   if (!S.settings.pauseAfter) return false;
   // nach 30 min ohne Spielen beginnt die Zählung neu
   if (Date.now() - S.session.lastPlay > 30 * 60000) S.session.playedMs = 0;
-  S.session.playedMs += Math.min(ms, 5 * 60000);
+  // höchstens 2 min pro Aufgabe, falls das Handy unbeachtet liegen bleibt
+  S.session.playedMs += Math.min(ms, 2 * 60000);
   S.session.lastPlay = Date.now();
   if (S.session.playedMs >= S.settings.pauseAfter * 60000) {
     S.session.playedMs = 0;
@@ -302,12 +304,16 @@ function buildRound(stageId) {
 function roundScreen(stageId) {
   if (inPause()) return pauseScreen();
   const tasks = buildRound(stageId);
-  const run = { stageId, i: 0, clean: 0, start: Date.now() };
+  const run = { stageId, i: 0, clean: 0, last: Date.now(), pauseDue: false };
   const next = () => {
     if (run.i >= tasks.length) return resultScreen(run);
     const t = tasks[run.i];
     const done = (cleanOk) => {
       record(t.key, cleanOk); if (cleanOk) run.clean++;
+      const now = Date.now();
+      // Pause wird sofort fällig (🏠 führt dann zum Pausenbildschirm), die Runde darf aber zu Ende gespielt werden
+      if (addPlayTime(now - run.last)) run.pauseDue = true;
+      run.last = now;
       save();
       run.i++;
       setTimeout(next, 1100);
@@ -467,7 +473,9 @@ function resultScreen(run) {
   let unlockedNow = false;
   if (star) S.stars[st] = (S.stars[st] || 0) + 1;
   if (S.unlocked === st && st < STAGES.length && stageMastery(st).done) { S.unlocked = st + 1; unlockedNow = true; }
-  const pauseNow = addPlayTime(Date.now() - run.start);
+  const pauseNow = run.pauseDue;
+  // die Pause beginnt erst mit dem Rundenende, nicht schon mitten in der Runde
+  if (pauseNow) S.session.pauseUntil = Date.now() + S.settings.pauseLen * 60000;
   save();
   const ms = stageMastery(st);
   const msg = unlockedNow ? "Neue Stufe geschafft!" : star ? "Super! Ein Stern für dich!" : "Gut geübt! Noch eine Runde?";
