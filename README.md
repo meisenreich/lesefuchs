@@ -2,23 +2,19 @@
 
 Eine Web-App (PWA), mit der Kinder Silben und Wörter lesen lernen. Sie läuft auf dem Pixel 7a wie eine normale App, auch ohne Internet.
 
-## Inhalt
+## Inhalt (Version 2.0)
 
-- **Lernpfad mit 6 Stufen** (M L A O I → … → Ä Ö Ü Z): 59 Wörter mit Bildern
-- **Drei Übungsarten** pro Runde (8 Aufgaben):
-  1. Wort lesen → passendes Bild antippen
-  2. Silben in die richtige Reihenfolge tippen (ab Stufe 3 mit einer Extra-Silbe zum Ablenken)
-  3. Wort hören → Anfangsbuchstaben wählen
-- **Vorlesen per Tipp**: Silben und Wörter antippen, dann werden sie gesprochen; die „Lesekiste“ 📚 enthält alle freigeschalteten Wörter
-- Silben in Blau und Rot mit Silbenbögen (abschaltbar)
-- 6 von 8 Aufgaben ohne Hilfe richtig = 1 Stern; mit 3 Sternen geht die nächste Stufe auf
-- Wörter, die noch nicht sitzen, kommen öfter dran; 30 % der Aufgaben wiederholen frühere Stufen
-- **Elternbereich**: ⚙️ **2 Sekunden gedrückt halten**. Dort gibt es eine Auswertung, das Sprechtempo, Stufen freischalten, Export/Import und Zurücksetzen.
+- **Lernpfad mit 9 Stufen**: Buchstaben → Ei/Au/Sch → Ä/Ö/Ü → St/Sp/Pf/ie → Bl/Kr/ck/ng → kleine Sätze
+- **Vier Übungsarten**: Wort lesen → Bild · Silben bauen · Anlaut hören → Buchstabe · Satz lesen → Bild (die falschen Bilder tauschen genau einen Teil aus, damit der ganze Satz gelesen werden muss)
+- **Aufgaben werden vorgelesen** (Knopf 🔊 zum Wiederholen); Silben, Wörter und Sätze per Tipp
+- **Freischalten über Können**: Ein Wort ist „sicher“, wenn von den letzten (bis zu 5) Versuchen mindestens 3 gemacht und 80 % beim ersten Versuch ohne Hilfe richtig waren. Die nächste Stufe öffnet sich, wenn 80 % der Wörter der Stufe sicher sind. Der grüne Balken zeigt das an; Sterne gibt es weiter als Belohnung.
+- **Pause**: nach 15 Minuten Spielzeit schläft der Fuchs 10 Minuten (einstellbar oder aus)
+- **Elternbereich**: ⚙️ **2 Sekunden gedrückt halten** und eine Malaufgabe lösen. Dort: Stand je Stufe, unsichere Wörter, Sprechtempo, Pause, Stufen öffnen/schließen, Export/Import, Zurücksetzen.
 
 ## Installation (ohne PC-Entwicklungsumgebung)
 
 1. Bei github.com einloggen → **New repository** → Name z. B. `lesefuchs` → **Public** → *Create*.
-2. **Add file → Upload files** → alle Dateien und den Ordner `icons` hineinziehen → *Commit changes*.
+2. **Add file → Upload files** → alle Dateien hineinziehen → *Commit changes*.
 3. **Settings → Pages** → *Source: Deploy from a branch* → Branch `main`, Ordner `/ (root)` → *Save*.
 4. 1–2 Minuten warten. Die Adresse lautet dann `https://<dein-name>.github.io/lesefuchs/`.
 5. Die Adresse auf dem Pixel in **Chrome** öffnen → Menü ⋮ → **App installieren** (oder „Zum Startbildschirm hinzufügen“).

@@ -90,3 +90,22 @@ button { font: inherit; color: inherit; border: none; cursor: pointer; touch-act
 .small { font-size: 14px; opacity: .7; }
 
 @media (max-height: 700px) { .big-pic { width: 150px; height: 150px; font-size: 90px; } .word { font-size: 54px; } }
+
+/* 2.0: Fortschrittsbalken, Sätze, Pause */
+.bar { width: 80%; height: 10px; background: #0001; border-radius: 6px; overflow: hidden; margin: 4px 0; }
+.bar.big { width: 70%; height: 16px; margin: 10px auto; }
+.bar-in { height: 100%; background: var(--ok); border-radius: 6px; transition: width .6s; }
+.station .st-stars { font-size: 18px; letter-spacing: 0; color: var(--ink); }
+.station.mastered { background: #eefaf1; }
+.sentence { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 10px 0; }
+.sword { font-size: 40px; font-weight: 700; display: flex; }
+.sword .syl { padding: 0 2px 8px; }
+.sword.syl-on .syl::after { height: 10px; border-width: 2px; }
+.choice.pic.duo { font-size: 56px; width: 168px; letter-spacing: -4px; }
+.kiste-item .sentence { justify-content: flex-start; margin: 4px 0; }
+.kiste-item .sword { font-size: 26px; }
+.result-big.sleep { font-size: 110px; animation: bob 3s ease-in-out infinite; }
+.countdown { font-size: 26px; font-weight: 700; color: var(--fox-d); }
+.small-kid { font-size: 16px; opacity: .7; }
+.stage-table { font-size: 15px; line-height: 1.7; }
+.parent-box select { font-size: 16px; padding: 4px; }
