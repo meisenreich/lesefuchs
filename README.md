@@ -42,6 +42,10 @@ In `words.js` in einer Stufe eine Zeile ergänzen:
 
 `syl` zusammengesetzt muss genau `w` ergeben. `first` muss in `ALL_FIRSTS` stehen.
 
+Das Wort darf nur Laute enthalten, die bis zu seiner Stufe schon in `letters` vorkommen. Verbindungen am Silbenanfang wie *Kr*, *Bl* oder *Fl* kommen erst ab Stufe 8.
+
+**Automatische Prüfung:** Nach jeder Änderung an `words.js` prüft GitHub die Liste von selbst (Reiter **Actions**, „Wortliste prüfen“). Ein rotes ✗ am Commit heißt: Etwas stimmt nicht. Mit einem Klick darauf siehst du, welches Wort welchen Fehler hat. Am PC geht es auch mit `node tools/check-words.js`.
+
 ## Prüfliste
 
 - [ ] Chrome bietet „App installieren“ an; die App startet ohne Adressleiste.
