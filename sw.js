@@ -1,8 +1,8 @@
 // Bei jedem Update diese Versionsnummer erhöhen (und APP_VERSION in app.js).
-const CACHE = "lesefuchs-v1.0.0";
+const CACHE = "lesefuchs-v1.0.1";
 const FILES = [
   "./", "index.html", "style.css", "app.js", "words.js", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
+  "icon-192%20(1).png", "icon-512%20(1).png", "icon-maskable-512.png",
 ];
 
 self.addEventListener("install", (e) => {
