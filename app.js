@@ -201,14 +201,15 @@ function roundScreen(stageId) {
       run.i++;
       setTimeout(next, 900);
     };
-    const frame = (title, body) => screen(
+    // title = angezeigter Text, spoken = was vorgelesen wird (Standard: title)
+    const frame = (title, body, spoken) => { const sayTask = () => speak(spoken || title); screen(
       el("header", { class: "top small" },
         el("button", { class: "icon-btn", onclick: () => { speechSynthesis.cancel(); homeScreen(); }, "aria-label": "Zurück" }, "🏠"),
         el("div", { class: "progress" }, ...tasks.map((_, k) => el("span", { class: "dot" + (k < run.i ? " done" : k === run.i ? " now" : "") }))),
       ),
-      el("div", { class: "task-title" }, title),
+      el("button", { class: "task-title", onclick: sayTask }, "🔊 " + title),
       body,
-    );
+    ); if (S.settings.autoSpeak) setTimeout(sayTask, 350); };
     if (t.type === "pic") taskPic(t.w, stageId, frame, done);
     else if (t.type === "build") taskBuild(t.w, stageId, frame, done);
     else taskSound(t.w, stageId, frame, done);
@@ -288,6 +289,7 @@ function taskSound(word, stageId, frame, done) {
     .filter(l => ALL_FIRSTS.includes(l) && l !== word.first && !clash(l, word.first))).slice(0, 2);
   const opts = shuffle([word.first, ...letters]);
   const say = () => speak("Womit fängt " + word.w + " an? " + word.w);
+  const intro = "Hör gut hin. Womit fängt " + word.w + " an? " + word.w;
   const grid = el("div", { class: "choices letters" });
   opts.forEach(l => {
     const b = el("button", { class: "choice letter", onclick: () => {
@@ -312,8 +314,7 @@ function taskSound(word, stageId, frame, done) {
       el("button", { class: "help-btn", onclick: say }, "🔊 Nochmal hören"),
       el("div", { class: "reveal" }, "\u00a0"),
       grid,
-    ));
-  if (S.settings.autoSpeak) setTimeout(say, 300);
+    ), intro);
 }
 
 function resultScreen(run) {
@@ -385,7 +386,7 @@ function parentScreen() {
       weak.length ? el("p", {}, "Übt er noch: " + weak.map(([w, s]) => w + " (" + s.ok + "/" + s.seen + ")").join(", ")) : el("p", {}, "Noch zu wenig Daten für eine Auswertung."),
       el("h3", {}, "Einstellungen"),
       toggle("syllables", "Silben farbig mit Bögen zeigen"),
-      toggle("autoSpeak", "Bei „Womit fängt es an?“ automatisch vorsprechen"),
+      toggle("autoSpeak", "Aufgaben automatisch vorlesen"),
       el("label", { class: "opt col" }, "Sprechtempo", rate),
       el("p", { class: "small" }, "Stimme: " + voiceInfo),
       el("button", { class: "btn alt", onclick: () => speak("Hallo! Ich bin der Lesefuchs. Ba na ne.") }, "Stimme testen"),
@@ -412,7 +413,7 @@ function exportData() {
 }
 
 // ---------- Start ----------
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.1.0";
 (async function init() {
   try {
     await DB.open();
