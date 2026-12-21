@@ -27,7 +27,7 @@ Eine Web-App (PWA), mit der Kinder Silben und Wörter lesen lernen. Sie läuft a
 ## Updates
 
 1. Dateien auf GitHub ändern, zum Beispiel neue Wörter in `words.js`.
-2. In `sw.js` die Versionsnummer `lesefuchs-v1.0.0` erhöhen, z. B. auf `v1.0.1`. Die gleiche Nummer auch als `APP_VERSION` in `app.js` eintragen.
+2. In `sw.js` ganz oben die Versionsnummer erhöhen, z. B. von `const VERSION = "2.0.0";` auf `const VERSION = "2.0.1";`. Das ist die einzige Stelle, an der die Version steht.
 3. Die App auf dem Handy online öffnen, schließen und noch einmal öffnen. Die neue Version steht im Elternbereich unten.
 
 Der Fortschritt liegt in IndexedDB und bleibt bei Updates erhalten. Er geht nur verloren, wenn du die App deinstallierst oder die Website-Daten in Chrome löschst. Deshalb ab und zu im Elternbereich **Exportieren** wählen.

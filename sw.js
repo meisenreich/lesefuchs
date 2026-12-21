@@ -1,5 +1,7 @@
-// Bei jedem Update diese Versionsnummer erhöhen (und APP_VERSION in app.js).
-const CACHE = "lesefuchs-v2.0.0";
+// Bei jedem Update nur diese Versionsnummer erhöhen. Sie steht nur hier;
+// der Elternbereich liest sie aus dem Cache-Namen.
+const VERSION = "2.0.1";
+const CACHE = "lesefuchs-v" + VERSION;
 const FILES = [
   "./", "index.html", "style.css", "app.js", "words.js", "manifest.webmanifest",
   "icon-192%20(1).png", "icon-512%20(1).png", "icon-maskable-512.png",
