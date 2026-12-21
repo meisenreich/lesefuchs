@@ -3,25 +3,30 @@
 // Bilder sind Emojis: offline, ohne Download, auf dem Pixel scharf.
 const STAGES = [
   {
-    id: 1, title: "M, L, A, O, I", icon: "🦙",
-    letters: ["M", "L", "A", "O", "I", "E"],
+    id: 1, title: "M, L, A, O, I, N", icon: "🦙",
+    letters: ["M", "L", "A", "O", "I", "E", "N"],
     words: [
       { w: "Mama", syl: ["Ma", "ma"], img: "👩", first: "M" },
       { w: "Oma", syl: ["O", "ma"], img: "👵", first: "O" },
       { w: "Lama", syl: ["La", "ma"], img: "🦙", first: "L" },
       { w: "Limo", syl: ["Li", "mo"], img: "🥤", first: "L" },
+      { w: "Lolli", syl: ["Lol", "li"], img: "🍭", first: "L" },
+      { w: "Melone", syl: ["Me", "lo", "ne"], img: "🍈", first: "M" },
+      { w: "Limone", syl: ["Li", "mo", "ne"], img: "🍋", first: "L" },
+      { w: "Mann", syl: ["Mann"], img: "👨", first: "M" },
     ],
   },
   {
-    id: 2, title: "R, S, N, U", icon: "🌹",
-    letters: ["R", "S", "N", "U"],
+    id: 2, title: "R, S, U", icon: "🌹",
+    letters: ["R", "S", "U"],
     words: [
       { w: "Rose", syl: ["Ro", "se"], img: "🌹", first: "R" },
       { w: "Nase", syl: ["Na", "se"], img: "👃", first: "N" },
       { w: "Sonne", syl: ["Son", "ne"], img: "☀️", first: "S" },
       { w: "Nuss", syl: ["Nuss"], img: "🥜", first: "N" },
       { w: "Rosine", syl: ["Ro", "si", "ne"], img: "🍇", first: "R", hint: "getrocknete Traube" },
-      { w: "Mais", syl: ["Mais"], img: "🌽", first: "M" },
+      { w: "Insel", syl: ["In", "sel"], img: "🏝️", first: "I" },
+      { w: "Lineal", syl: ["Li", "ne", "al"], img: "📏", first: "L" },
     ],
   },
   {
@@ -59,7 +64,7 @@ const STAGES = [
   },
   {
     id: 5, title: "Ei, Au, Eu, Sch, Ch", icon: "🐭",
-    letters: ["Ei", "Au", "Eu", "Sch", "Ch"],
+    letters: ["Ei", "Ai", "Au", "Eu", "Sch", "Ch"],
     words: [
       { w: "Eis", syl: ["Eis"], img: "🍦", first: "Ei" },
       { w: "Ei", syl: ["Ei"], img: "🥚", first: "Ei" },
@@ -74,6 +79,7 @@ const STAGES = [
       { w: "Feuer", syl: ["Feu", "er"], img: "🔥", first: "F" },
       { w: "Baum", syl: ["Baum"], img: "🌳", first: "B" },
       { w: "Schule", syl: ["Schu", "le"], img: "🏫", first: "Sch" },
+      { w: "Mais", syl: ["Mais"], img: "🌽", first: "M" },
     ],
   },
   {
@@ -87,14 +93,12 @@ const STAGES = [
       { w: "Katze", syl: ["Kat", "ze"], img: "🐱", first: "K" },
       { w: "Apfel", syl: ["Ap", "fel"], img: "🍎", first: "A" },
       { w: "Ente", syl: ["En", "te"], img: "🦆", first: "E" },
-      { w: "Lolli", syl: ["Lol", "li"], img: "🍭", first: "L" },
       { w: "Hund", syl: ["Hund"], img: "🐶", first: "H" },
       { w: "Mond", syl: ["Mond"], img: "🌙", first: "M" },
-      { w: "Zebra", syl: ["Ze", "bra"], img: "🦓", first: "Z" },
+      { w: "Zahn", syl: ["Zahn"], img: "🦷", first: "Z" },
       { w: "Zug", syl: ["Zug"], img: "🚂", first: "Z" },
       { w: "Giraffe", syl: ["Gi", "raf", "fe"], img: "🦒", first: "G", noSound: true }, // klingt wie "Schi"
       { w: "Pinguin", syl: ["Pin", "gu", "in"], img: "🐧", first: "P" },
-      { w: "Schildkröte", syl: ["Schild", "krö", "te"], img: "🐢", first: "Sch" },
     ],
   },
   {
@@ -107,12 +111,11 @@ const STAGES = [
       { w: "Spinne", syl: ["Spin", "ne"], img: "🕷️", first: "Sp" },
       { w: "Spiegel", syl: ["Spie", "gel"], img: "🪞", first: "Sp" },
       { w: "Pferd", syl: ["Pferd"], img: "🐴", first: "Pf" },
-      { w: "Pflaster", syl: ["Pflas", "ter"], img: "🩹", first: "Pf" },
       { w: "Pfanne", syl: ["Pfan", "ne"], img: "🍳", first: "Pf" },
+      { w: "Pfau", syl: ["Pfau"], img: "🦚", first: "Pf" },
       { w: "Biene", syl: ["Bie", "ne"], img: "🐝", first: "B" },
-      { w: "Brief", syl: ["Brief"], img: "✉️", first: "B" },
       { w: "Ziege", syl: ["Zie", "ge"], img: "🐐", first: "Z" },
-      { w: "Fliege", syl: ["Flie", "ge"], img: "🪰", first: "F" },
+      { w: "Stiefel", syl: ["Stie", "fel"], img: "👢", first: "St" },
     ],
   },
   {
@@ -133,6 +136,12 @@ const STAGES = [
       { w: "Teller", syl: ["Tel", "ler"], img: "🍽️", first: "T" },
       { w: "Mütze", syl: ["Müt", "ze"], img: "🧢", first: "M" },
       { w: "Uhr", syl: ["Uhr"], img: "⏰", first: "U" },
+      // Wörter mit Konsonantenverbindungen am Silbenanfang (br, kr, fl, pfl)
+      { w: "Zebra", syl: ["Ze", "bra"], img: "🦓", first: "Z" },
+      { w: "Schildkröte", syl: ["Schild", "krö", "te"], img: "🐢", first: "Sch" },
+      { w: "Brief", syl: ["Brief"], img: "✉️", first: "B" },
+      { w: "Fliege", syl: ["Flie", "ge"], img: "🪰", first: "F" },
+      { w: "Pflaster", syl: ["Pflas", "ter"], img: "🩹", first: "Pf" },
     ],
   },
   {

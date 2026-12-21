@@ -1,0 +1,16 @@
+name: Wortliste prüfen
+on:
+  push:
+    paths: ["words.js", "tools/check-words.js", ".github/workflows/check-words.yml"]
+  pull_request:
+    paths: ["words.js", "tools/check-words.js", ".github/workflows/check-words.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check-words.js
