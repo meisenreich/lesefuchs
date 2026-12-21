@@ -1,7 +1,6 @@
 "use strict";
 /* Lesefuchs – Lese-Lern-App (PWA). Alles läuft offline im Browser. */
 
-const APP_VERSION = "2.0.1";
 const ROUND_LEN = 8;          // Aufgaben pro Runde
 const PASS = 6;               // so viele ohne Hilfe richtig = 1 Stern
 const HIST = 5;               // die letzten 5 Versuche pro Wort zählen
@@ -554,7 +553,7 @@ function parentScreen() {
       el("h3", {}, "Fortschritt"),
       el("p", { class: "small" }, "Ein Wort gilt als sicher, wenn von den letzten (bis zu 5) Versuchen mindestens 3 gemacht und 80 % gleich richtig waren. Die nächste Stufe öffnet sich, wenn 80 % der Wörter einer Stufe sicher sind."),
       table,
-      weak.length ? el("p", {}, "Übt er noch: " + weak.map(([w, s]) => w + " (" + s.ok + "/" + s.seen + ")").join(", ")) : el("p", {}, "Noch keine unsicheren Wörter."),
+      weak.length ? el("p", {}, "Noch üben: " + weak.map(([w, s]) => w + " (" + s.ok + "/" + s.seen + ")").join(", ")) : el("p", {}, "Noch keine unsicheren Wörter."),
       inPause() ? el("button", { class: "btn alt", onclick: () => { S.session.pauseUntil = 0; save(); homeScreen(); } }, "Pause jetzt beenden") : "",
       el("h3", {}, "Einstellungen"),
       toggle("syllables", "Silben farbig mit Bögen zeigen"),
@@ -575,9 +574,19 @@ function parentScreen() {
         el("button", { class: "btn alt", onclick: () => file.click() }, "Importieren"), file,
       ),
       el("button", { class: "btn danger", onclick: async () => { if (confirm("Wirklich den ganzen Fortschritt löschen? Das lässt sich nicht rückgängig machen.")) { S = DEFAULT_STATE(); await save(); homeScreen(); } } }, "Alles zurücksetzen"),
-      el("p", { class: "small" }, "Version " + APP_VERSION),
+      versionLine(),
     ),
   );
+}
+
+// Die Versionsnummer steht nur in sw.js und steckt im Cache-Namen „lesefuchs-vX.Y.Z“.
+function versionLine() {
+  const p = el("p", { class: "small" }, "Version …");
+  if (window.caches) caches.keys().then((keys) => {
+    const k = keys.find((k) => k.startsWith("lesefuchs-v"));
+    p.textContent = k ? "Version " + k.slice("lesefuchs-v".length) : "Version unbekannt (noch nicht offline gespeichert)";
+  }).catch(() => {});
+  return p;
 }
 
 function exportData() {
